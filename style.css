@@ -1,0 +1,426 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  font-family:Arial,sans-serif;
+  background:#071026;
+  color:white;
+  overflow:hidden;
+}
+
+.hidden{
+  display:none !important;
+}
+
+.screen{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+  overflow:auto;
+}
+
+.bg-clouds{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+
+  background:
+  radial-gradient(circle at 20% 20%, rgba(255,255,255,.15), transparent 12%),
+  radial-gradient(circle at 70% 25%, rgba(255,255,255,.12), transparent 14%),
+  radial-gradient(circle at 40% 70%, rgba(95,255,224,.12), transparent 20%);
+
+  animation: clouds 10s infinite alternate ease-in-out;
+}
+
+@keyframes clouds{
+  from{
+    transform:translateX(-20px);
+  }
+  to{
+    transform:translateX(20px);
+  }
+}
+
+.card{
+  position:relative;
+  z-index:2;
+
+  width:min(700px,95vw);
+
+  background:rgba(255,255,255,.12);
+
+  border:1px solid rgba(255,255,255,.2);
+
+  border-radius:30px;
+
+  padding:30px;
+
+  backdrop-filter:blur(12px);
+
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.hero-card{
+  max-width:700px;
+}
+
+.plane-icon{
+  font-size:60px;
+  margin-bottom:15px;
+}
+
+.big-plane{
+  font-size:90px;
+  animation: fly 2s infinite ease-in-out;
+}
+
+@keyframes fly{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+h1{
+  font-size:clamp(42px,8vw,72px);
+  margin-bottom:10px;
+}
+
+h2{
+  font-size:clamp(28px,5vw,42px);
+  margin-bottom:15px;
+}
+
+p{
+  line-height:1.5;
+  margin-bottom:12px;
+}
+
+.main-btn{
+  margin-top:15px;
+
+  border:none;
+
+  border-radius:999px;
+
+  padding:15px 28px;
+
+  background:linear-gradient(#ffe66d,#ffb703);
+
+  color:#13203a;
+
+  font-weight:900;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  box-shadow:0 8px 0 #b67900;
+}
+
+.main-btn:active{
+  transform:translateY(5px);
+}
+
+.map-wrapper{
+  position:relative;
+  z-index:2;
+
+  width:min(1000px,96vw);
+}
+
+.top-info{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+
+.info-pill{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.2);
+  padding:10px 14px;
+  border-radius:999px;
+  font-weight:bold;
+}
+
+.world-map{
+  position:relative;
+
+  height:420px;
+
+  border-radius:30px;
+
+  margin:20px 0;
+
+  background:
+  linear-gradient(135deg,#1f4e92,#0b1c49);
+
+  border:1px solid rgba(255,255,255,.2);
+
+  overflow:hidden;
+}
+
+.city-node{
+  position:absolute;
+
+  transform:translate(-50%,-50%);
+
+  background:rgba(255,255,255,.15);
+
+  border:1px solid rgba(255,255,255,.2);
+
+  border-radius:20px;
+
+  padding:10px;
+
+  min-width:100px;
+}
+
+.city-node.active{
+  background:#5fffe0;
+  color:#071026;
+  font-weight:bold;
+}
+
+.city-node.done{
+  background:#ffd166;
+  color:#000;
+  font-weight:bold;
+}
+
+.passport-card{
+  margin-top:15px;
+
+  background:rgba(255,255,255,.12);
+
+  border-radius:20px;
+
+  padding:15px;
+
+  line-height:1.8;
+}
+
+.arrival-icon{
+  font-size:80px;
+  margin-bottom:15px;
+}
+
+.game-screen{
+  position:fixed;
+  inset:0;
+
+  padding:80px 15px 20px;
+
+  background:
+  linear-gradient(#1b326f,#071026);
+
+  overflow:auto;
+}
+
+.city-sky{
+  position:absolute;
+  inset:0;
+
+  pointer-events:none;
+
+  background:
+  radial-gradient(circle at 20% 20%, rgba(255,255,255,.12), transparent 15%);
+}
+
+.city-buildings{
+  position:absolute;
+
+  left:0;
+  right:0;
+  bottom:0;
+
+  height:30%;
+
+  background:#101932;
+
+  clip-path:polygon(
+  0 40%,
+  8% 20%,
+  18% 50%,
+  30% 25%,
+  40% 55%,
+  50% 15%,
+  65% 50%,
+  75% 20%,
+  90% 40%,
+  100% 30%,
+  100% 100%,
+  0 100%);
+}
+
+.city-landmark{
+  position:absolute;
+
+  right:5%;
+  bottom:20%;
+
+  font-size:100px;
+
+  opacity:.4;
+}
+
+.game-layout{
+  position:relative;
+  z-index:2;
+
+  width:min(1100px,95vw);
+
+  margin:auto;
+
+  display:grid;
+
+  grid-template-columns:40% 60%;
+
+  gap:20px;
+}
+
+.npc-panel,
+.challenge-panel{
+
+  background:rgba(255,255,255,.12);
+
+  border:1px solid rgba(255,255,255,.2);
+
+  border-radius:30px;
+
+  padding:20px;
+
+  backdrop-filter:blur(12px);
+}
+
+.city-name{
+  font-size:30px;
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.npc-avatar{
+  width:160px;
+  height:160px;
+
+  margin:auto;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(circle at 35% 25%,
+  white,
+  #ffd0a6 25%,
+  #ff6b9d 26%,
+  #7a33a6);
+
+  border:4px solid white;
+}
+
+.npc-role{
+  margin-top:20px;
+  font-size:20px;
+}
+
+.dialogue-box{
+  min-height:130px;
+
+  background:rgba(0,0,0,.25);
+
+  border-radius:20px;
+
+  padding:20px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  font-size:24px;
+}
+
+.answers-box{
+  margin-top:15px;
+
+  display:grid;
+
+  gap:10px;
+}
+
+.answer-btn{
+  padding:15px;
+
+  border:none;
+
+  border-radius:16px;
+
+  font-size:18px;
+
+  cursor:pointer;
+
+  background:rgba(255,255,255,.15);
+
+  color:white;
+}
+
+.answer-btn:hover{
+  background:rgba(255,255,255,.25);
+}
+
+.feedback-box{
+  margin-top:15px;
+  min-height:30px;
+  font-weight:bold;
+}
+
+.stamp{
+  display:inline-block;
+
+  margin:20px;
+
+  padding:15px 25px;
+
+  border:5px solid #e63946;
+
+  color:#e63946;
+
+  font-size:36px;
+
+  font-weight:900;
+
+  transform:rotate(-8deg);
+}
+
+@media(max-width:800px){
+
+  .game-layout{
+    display:flex;
+    flex-direction:column;
+  }
+
+  .world-map{
+    height:500px;
+  }
+
+  .city-landmark{
+    font-size:60px;
+  }
+
+  .npc-avatar{
+    width:120px;
+    height:120px;
+  }
+
+}

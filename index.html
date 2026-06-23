@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta 
+    name="viewport" 
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover" 
+  />
+
+  <title>Travel Quest: Around the World</title>
+
+  <!-- Подключаем файл с дизайном -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- START SCREEN -->
+  <section id="startScreen" class="screen screen-start">
+    <div class="bg-clouds"></div>
+
+    <div class="card hero-card">
+      <div class="plane-icon">✈️</div>
+
+      <h1>Travel Quest</h1>
+      <h2>Around the World</h2>
+
+      <p>
+        Practice the verb <b>to be</b> while traveling through famous cities.
+      </p>
+
+      <p>
+        Collect passport stamps, earn XP, and become a World Nomad.
+      </p>
+
+      <button id="startBtn" class="main-btn">
+        Start Journey
+      </button>
+    </div>
+  </section>
+
+
+  <!-- WORLD MAP SCREEN -->
+  <section id="mapScreen" class="screen hidden">
+    <div class="bg-clouds"></div>
+
+    <div class="map-wrapper">
+      <div class="top-info">
+        <div id="scoreBox" class="info-pill">Score: 0</div>
+        <div id="livesBox" class="info-pill">Lives: ❤️❤️❤️</div>
+        <div id="streakBox" class="info-pill">Streak: 0 🔥</div>
+      </div>
+
+      <h2>World Map</h2>
+      <p id="mapText">Choose your next destination.</p>
+
+      <div id="worldMap" class="world-map">
+        <!-- Города появятся здесь через JavaScript -->
+      </div>
+
+      <button id="travelBtn" class="main-btn">
+        Travel
+      </button>
+
+      <div id="passportMap" class="passport-card">
+        <!-- Паспорт появится здесь через JavaScript -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FLIGHT SCREEN -->
+  <section id="flightScreen" class="screen hidden">
+    <div class="bg-clouds"></div>
+
+    <div class="card">
+      <div class="big-plane">✈️</div>
+      <h2 id="flightTitle">Flying...</h2>
+      <p>Get ready for your next English mission.</p>
+    </div>
+  </section>
+
+
+  <!-- ARRIVAL SCREEN -->
+  <section id="arrivalScreen" class="screen hidden">
+    <div class="bg-clouds"></div>
+
+    <div class="card">
+      <div id="arrivalIcon" class="arrival-icon">🌍</div>
+
+      <h2 id="arrivalTitle">Welcome!</h2>
+
+      <p id="arrivalText">
+        You arrived in a new city.
+      </p>
+
+      <button id="exploreBtn" class="main-btn">
+        Start Exploring
+      </button>
+    </div>
+  </section>
+
+
+  <!-- GAME SCREEN -->
+  <section id="gameScreen" class="game-screen hidden">
+    <div class="city-sky"></div>
+    <div class="city-buildings"></div>
+    <div id="cityLandmark" class="city-landmark">🏙️</div>
+
+    <div class="top-info game-top">
+      <div id="gameScoreBox" class="info-pill">Score: 0</div>
+      <div id="gameLivesBox" class="info-pill">Lives: ❤️❤️❤️</div>
+      <div id="gameStreakBox" class="info-pill">Streak: 0 🔥</div>
+    </div>
+
+    <div class="game-layout">
+      <div class="npc-panel">
+        <div id="cityName" class="city-name">City</div>
+
+        <div class="npc-avatar">
+          <div class="npc-face"></div>
+        </div>
+
+        <p id="npcRole" class="npc-role">NPC</p>
+      </div>
+
+      <div id="challengePanel" class="challenge-panel">
+        <div id="dialogueBox" class="dialogue-box">
+          Dialogue text
+        </div>
+
+        <div id="answersBox" class="answers-box">
+          <!-- Ответы появятся здесь через JavaScript -->
+        </div>
+
+        <div id="feedbackBox" class="feedback-box"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- STAMP SCREEN -->
+  <section id="stampScreen" class="screen hidden">
+    <div class="card">
+      <h2>City Completed!</h2>
+
+      <div id="stampText" class="stamp">
+        LONDON
+      </div>
+
+      <p>
+        New passport stamp collected.
+      </p>
+
+      <button id="continueBtn" class="main-btn">
+        Continue Journey
+      </button>
+    </div>
+  </section>
+
+
+  <!-- END SCREEN -->
+  <section id="endScreen" class="screen hidden">
+    <div class="bg-clouds"></div>
+
+    <div class="card">
+      <h1 id="endTitle">Journey Complete!</h1>
+
+      <p id="endText">
+        Your result will appear here.
+      </p>
+
+      <div id="passportEnd" class="passport-card"></div>
+
+      <button id="restartBtn" class="main-btn">
+        Play Again
+      </button>
+    </div>
+  </section>
+
+
+  <!-- Подключаем файл с логикой игры -->
+  <script src="script.js"></script>
+</body>
+</html>
